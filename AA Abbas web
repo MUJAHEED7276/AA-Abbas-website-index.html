@@ -1,0 +1,82 @@
+import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { ShoppingCart, Phone, Mail, Monitor, Box } from "lucide-react"; import { motion } from "framer-motion";
+
+export default function Home() { return ( <div className="min-h-screen bg-gray-50 text-gray-900"> {/* Header */} <header className="bg-blue-900 text-white p-6 shadow-md"> <div className="container mx-auto flex justify-between items-center"> <h1 className="text-2xl font-bold">AA Abbas Electronics & General Merchant</h1> <nav className="space-x-6"> <a href="#home" className="hover:text-yellow-400">Home</a> <a href="#products" className="hover:text-yellow-400">Products</a> <a href="#about" className="hover:text-yellow-400">About</a> <a href="#contact" className="hover:text-yellow-400">Contact</a> </nav> </div> </header>
+
+{/* Hero Section */}
+  <section id="home" className="bg-gradient-to-r from-blue-800 to-blue-600 text-white py-20">
+    <div className="container mx-auto text-center">
+      <motion.h2 
+        className="text-4xl font-extrabold mb-6"
+        initial={{opacity:0, y:30}}
+        animate={{opacity:1, y:0}}
+      >
+        Quality Electronics & General Merchandise
+      </motion.h2>
+      <p className="mb-6 text-lg">Your one-stop shop for electronics, home appliances, gadgets, and more.</p>
+      <Button className="bg-yellow-400 text-black hover:bg-yellow-500">
+        <ShoppingCart className="mr-2" /> Shop Now
+      </Button>
+    </div>
+  </section>
+
+  {/* Products Section */}
+  <section id="products" className="py-16 container mx-auto">
+    <h3 className="text-3xl font-bold text-center mb-10">Our Products</h3>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <Card className="shadow-lg rounded-2xl">
+        <CardContent className="p-6 text-center">
+          <Monitor className="w-12 h-12 mx-auto text-blue-700" />
+          <h4 className="font-semibold mt-4">Electronics</h4>
+          <p className="text-gray-600">Phones, Laptops, TVs, Audio systems and accessories.</p>
+        </CardContent>
+      </Card>
+      <Card className="shadow-lg rounded-2xl">
+        <CardContent className="p-6 text-center">
+          <Box className="w-12 h-12 mx-auto text-green-700" />
+          <h4 className="font-semibold mt-4">Home Appliances</h4>
+          <p className="text-gray-600">Fridges, Cookers, Fans, Air Conditioners and more.</p>
+        </CardContent>
+      </Card>
+      <Card className="shadow-lg rounded-2xl">
+        <CardContent className="p-6 text-center">
+          <ShoppingCart className="w-12 h-12 mx-auto text-yellow-600" />
+          <h4 className="font-semibold mt-4">General Merchandise</h4>
+          <p className="text-gray-600">Everyday essentials, accessories, and much more.</p>
+        </CardContent>
+      </Card>
+    </div>
+  </section>
+
+  {/* About Section */}
+  <section id="about" className="bg-gray-100 py-16">
+    <div className="container mx-auto text-center">
+      <h3 className="text-3xl font-bold mb-6">About Us</h3>
+      <p className="text-lg max-w-2xl mx-auto">
+        AA Abbas Electronics & General Merchant is dedicated to providing high-quality electronics
+        and general goods at affordable prices. We combine technology and convenience to ensure customer satisfaction.
+      </p>
+    </div>
+  </section>
+
+  {/* Contact Section */}
+  <section id="contact" className="py-16 container mx-auto text-center">
+    <h3 className="text-3xl font-bold mb-6">Contact Us</h3>
+    <p className="mb-4">We are here to serve you. Reach us via:</p>
+    <div className="flex justify-center gap-6">
+      <a href="tel:+2348000000000" className="flex items-center gap-2 hover:text-blue-700">
+        <Phone /> +234 800 000 0000
+      </a>
+      <a href="mailto:info@aaabbas.com" className="flex items-center gap-2 hover:text-blue-700">
+        <Mail /> info@aaabbas.com
+      </a>
+    </div>
+  </section>
+
+  {/* Footer */}
+  <footer className="bg-blue-900 text-white py-6 text-center">
+    <p>&copy; {new Date().getFullYear()} AA Abbas Electronics & General Merchant. All Rights Reserved.</p>
+  </footer>
+</div>
+
+); }
+
